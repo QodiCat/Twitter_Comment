@@ -1,0 +1,121 @@
+.scg-trigger-btn {
+  margin-left: 8px;
+  border: 1px solid rgba(29, 155, 240, 0.45);
+  background: rgba(29, 155, 240, 0.12);
+  color: rgb(29, 155, 240);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.scg-trigger-btn:hover {
+  background: rgba(29, 155, 240, 0.2);
+}
+
+.scg-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 999999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.scg-panel {
+  width: min(760px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  background: #15202b;
+  border: 1px solid #2f3336;
+  border-radius: 8px;
+  color: #e7e9ea;
+  padding: 14px;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.scg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.scg-head .scg-close {
+  border: 1px solid #374151;
+  background: #1f2937;
+  color: #e5e7eb;
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.scg-section {
+  margin-bottom: 10px;
+}
+
+.scg-section label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.scg-section textarea,
+.scg-section select,
+.scg-actions button {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #374151;
+  border-radius: 6px;
+  background: #0f172a;
+  color: #e5e7eb;
+  padding: 8px;
+}
+
+.scg-section textarea {
+  min-height: 94px;
+}
+
+.scg-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#scg-generate {
+  max-width: 170px;
+  cursor: pointer;
+}
+
+.scg-loading {
+  display: none;
+  color: #93c5fd;
+  font-size: 13px;
+}
+
+.scg-result {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.scg-item {
+  text-align: left;
+  border: 1px solid #374151;
+  background: #0b1320;
+  color: #e5e7eb;
+  border-radius: 6px;
+  padding: 9px 10px;
+  cursor: pointer;
+}
+
+.scg-item:hover {
+  background: #122034;
+}
+
+.scg-error {
+  border-color: #7f1d1d;
+  color: #fecaca;
+}

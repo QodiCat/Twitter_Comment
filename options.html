@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智能评论设置</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --text: #e5e7eb;
+      --sub: #94a3b8;
+      --line: #334155;
+      --pri: #22c55e;
+    }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      background: var(--panel);
+      margin-bottom: 16px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    input, textarea, select, button {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #0b1220;
+      color: var(--text);
+      padding: 8px 10px;
+      font-size: 14px;
+    }
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      width: auto;
+      cursor: pointer;
+      background: #1e293b;
+    }
+    .primary {
+      background: var(--pri);
+      color: #052e16;
+      border-color: #16a34a;
+      font-weight: 600;
+    }
+    .hint {
+      color: var(--sub);
+      font-size: 12px;
+    }
+    #status {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #86efac;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h2>Twitter 智能评论插件设置</h2>
+    <div class="panel">
+      <div class="row">
+        <label for="apiBase">API Base URL</label>
+        <input id="apiBase" placeholder="https://api.openai.com/v1" />
+      </div>
+      <div class="row">
+        <label for="apiKey">API Key</label>
+        <input id="apiKey" type="password" placeholder="sk-..." />
+      </div>
+      <div class="row">
+        <label for="model">模型</label>
+        <input id="model" placeholder="gpt-4o-mini / 其他兼容模型" />
+      </div>
+      <div class="row">
+        <label for="candidateCount">候选数量</label>
+        <input id="candidateCount" type="number" min="3" max="5" />
+      </div>
+      <div class="hint">说明：API Key 会存储在浏览器本地 `chrome.storage.sync`。</div>
+    </div>
+
+    <div class="panel">
+      <div class="row">
+        <label for="templateSelect">模板选择</label>
+        <select id="templateSelect"></select>
+      </div>
+      <div class="row">
+        <label for="templateName">模板名称</label>
+        <input id="templateName" placeholder="例如：幽默风格" />
+      </div>
+      <div class="row">
+        <label for="templatePrompt">模板 Prompt</label>
+        <textarea id="templatePrompt"></textarea>
+      </div>
+      <div class="actions">
+        <button id="newTemplate">新建</button>
+        <button id="saveTemplate">保存模板</button>
+        <button id="deleteTemplate">删除模板</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="saveAll" class="primary">保存全部设置</button>
+    </div>
+    <div id="status"></div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
